@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Overnight skill issue format for all-issues.json",
+  "type": "object",
+  "required": ["id", "phase", "severity", "category", "title", "status", "found_at"],
+  "properties": {
+    "id": { "type": "string", "description": "PHASE-SEQ format (e.g. 1a-001)" },
+    "phase": { "type": "string", "enum": ["1a", "1b", "1c", "2", "3", "4", "5", "6", "7", "8", "9"] },
+    "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "INFO"] },
+    "category": { "type": "string", "enum": ["INFRA", "DB", "API", "CODE", "INTERACTIVE", "DESIGN", "PERF", "DEPS", "DOCS", "SECURITY"] },
+    "title": { "type": "string", "maxLength": 120 },
+    "detail": { "type": "string" },
+    "file": { "type": ["string", "null"] },
+    "line": { "type": ["integer", "null"] },
+    "suggestion": { "type": "string" },
+    "status": { "type": "string", "enum": ["open", "closed", "skipped", "deferred", "reverted", "needs_manual_review"] },
+    "fix_commit": { "type": ["string", "null"] },
+    "found_at": { "type": "string", "format": "date-time" }
+  }
+}
